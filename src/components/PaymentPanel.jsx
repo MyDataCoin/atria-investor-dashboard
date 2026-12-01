@@ -186,7 +186,7 @@ export default function PaymentPanel({ investmentId, amount, currency = 'KGS', o
         <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" />
           <span>
-            <b>Оплата получена.</b> {fmtAmount(invoice.payAmount)} {invoice.token} пришли на кошелёк. Мы
+            <b>Оплата получена.</b> {fmtAmount(invoice.receivedAmount ?? invoice.payAmount)} {invoice.token} пришли на кошелёк. Мы
             подтвердим заявку, и доли появятся в портфеле.
           </span>
         </div>
@@ -233,6 +233,11 @@ export default function PaymentPanel({ investmentId, amount, currency = 'KGS', o
             <li>
               Отправьте <b>ровно {fmtAmount(invoice.payAmount)} {invoice.token}</b> — по этой сумме мы узнаём
               вашу заявку. Комиссию сети оплачивает отправитель.
+            </li>
+            <li>
+              <b>Переводите с биржи</b> (Binance и др.)? Биржа вычитает комиссию за вывод из суммы. Укажите
+              сумму так, чтобы <b>к получению</b> было ровно {fmtAmount(invoice.payAmount)} {invoice.token}:
+              сумма из счёта плюс комиссия биржи.
             </li>
             <li>
               Только сеть <b>{invoice.network}</b>. Перевод в другой сети не дойдёт.
