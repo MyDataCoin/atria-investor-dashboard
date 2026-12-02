@@ -186,8 +186,8 @@ export default function PaymentPanel({ investmentId, amount, currency = 'KGS', o
         <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" />
           <span>
-            <b>Оплата получена.</b> {fmtAmount(invoice.receivedAmount ?? invoice.payAmount)} {invoice.token} поступили. Мы
-            подтвердим заявку, и доли появятся в портфеле.
+            <b>Оплата получена.</b> {fmtAmount(invoice.receivedAmount ?? invoice.payAmount)} {invoice.token} поступили. Доли
+            уже ваши — они в портфеле.
           </span>
         </div>
       )}
