@@ -132,7 +132,7 @@ export default function ActivitiesTimeline({ activities, currency = 'USD' }) {
 
                   {act.txHash && (
                     <div className="pt-2 border-t border-gray-100/60 flex items-center justify-between font-mono text-[8px] text-gray-400">
-                      <span>Хэш транзакции: {act.txHash}</span>
+                      <span title={act.txHash}>Запись в реестре: {act.txHash.slice(0, 10)}…</span>
                     </div>
                   )}
                 </div>

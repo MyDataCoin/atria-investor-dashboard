@@ -141,13 +141,7 @@ export default function ChainRecord({ investmentId }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-wider text-gray-400 font-bold">
           <Link2 size={11} />
-          Запись в блокчейне
-          {record.chainTag && (
-            <span className="font-mono normal-case tracking-normal text-gray-400">
-              · {record.chainTag}
-              {record.chainId ? ` (chain id ${record.chainId})` : ''}
-            </span>
-          )}
+          Реестр собственников
         </span>
 
         <span
@@ -158,49 +152,57 @@ export default function ChainRecord({ investmentId }) {
         </span>
       </div>
 
-      {record.status === 'none' ? (
-        <p className="text-[11px] text-gray-500">
-          Доли ещё не выпущены в сети. Как только выпуск пройдёт, здесь появятся адрес кошелька,
-          адрес контракта и хеш транзакции — их можно будет проверить самостоятельно.
-        </p>
-      ) : (
+      <p className="text-[11px] text-gray-500">
+        {record.status === 'confirmed'
+          ? 'Ваши доли записаны в публичный реестр собственников. Эту запись нельзя подделать или удалить — даже нам.'
+          : record.status === 'none'
+            ? 'Доли закреплены за вами в реестре платформы. В публичный блокчейн-реестр они записываются на ваш личный криптокошелёк, если он указан в настройках.'
+            : 'Доли закреплены за вами на платформе, запись в публичный реестр собственников идёт прямо сейчас.'}
+      </p>
+
+      {record.status !== 'none' && (
+        <details className="group">
+          <summary className="cursor-pointer select-none text-[10px] font-bold uppercase tracking-wider text-[#A38D6D] hover:text-[#7f6f55]">
+            Подробнее для специалистов
+          </summary>
+          <p className="mt-2 mb-3 text-[11px] text-gray-500">
+            Реестр ведётся в блокчейне {record.chainTag ?? ''}{record.chainId ? ` (chain id ${record.chainId})` : ''}. По этим
+            данным владение можно проверить самостоятельно, без участия платформы.
+          </p>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <ChainValue
-            label="Ваш адрес"
+            label="Адрес хранения ваших долей"
             value={record.walletAddress}
             url={record.walletUrl}
             id={`wallet-${investmentId}`}
           />
           <ChainValue
-            label="Контракт объекта"
+            label="Реестр объекта (смарт-контракт)"
             value={record.tokenContractAddress}
             url={record.contractUrl}
             id={`contract-${investmentId}`}
           />
           <div className="sm:col-span-2">
             <ChainValue
-              label="Транзакция выпуска"
+              label="Запись о выпуске (транзакция)"
               value={record.transactionHash}
               url={record.transactionUrl}
               id={`tx-${investmentId}`}
             />
           </div>
         </dl>
-      )}
-
-      {record.status === 'pending' && (
-        <p className="text-[11px] text-gray-500">
-          Транзакция отправлена в сеть. Выпуск считается окончательным после{' '}
-          {record.confirmationsRequired} {plural(record.confirmationsRequired, 'подтверждение', 'подтверждения', 'подтверждений')} — до этого момента сеть теоретически может
-          его откатить.
-        </p>
-      )}
-
-      {record.status === 'failed' && (
-        <p className="text-[11px] text-rose-700">
-          Транзакция выпуска не прошла. Ваши доли закреплены за вами в реестре платформы; выпуск в
-          сети будет повторён оператором.
-        </p>
+          {record.status === 'pending' && (
+            <p className="mt-3 text-[11px] text-gray-500">
+              Транзакция отправлена в сеть. Запись станет окончательной после{' '}
+              {record.confirmationsRequired} {plural(record.confirmationsRequired, 'подтверждение', 'подтверждения', 'подтверждений')}.
+            </p>
+          )}
+          {record.status === 'failed' && (
+            <p className="mt-3 text-[11px] text-gray-500">
+              Транзакция выпуска не прошла, оператор повторит её. Доли закреплены за вами в реестре платформы.
+            </p>
+          )}
+        </details>
       )}
     </section>
   );

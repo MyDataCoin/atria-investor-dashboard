@@ -133,7 +133,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
   };
 
   /**
-   * Сумма → количество токенов. Токен неделим, поэтому введённая сумма почти никогда не
+   * Сумма → количество токенов. Доля неделима, поэтому введённая сумма почти никогда не
    * ложится ровно: делим на цену и отсекаем ВНИЗ. Остаток не пропадает молча — он показан
    * ниже как «сдача», потому что списывается ровно стоимость целых токенов, а не набранное.
    */
@@ -259,7 +259,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                 {isInvested && (
                   <span
                     className="absolute top-4 right-4 bg-[#111111] text-white border border-[#A38D6D] px-2.5 py-1 font-montserrat font-bold text-[8px] uppercase tracking-widest rounded-md shadow-xs"
-                    title={`Расчётная величина: ${(prop.tokensOwned || 0).toLocaleString('ru-RU')} из ${(prop.totalTokens || 0).toLocaleString('ru-RU')} токенов выпуска`}
+                    title={`Расчётная величина: ${(prop.tokensOwned || 0).toLocaleString('ru-RU')} из ${(prop.totalTokens || 0).toLocaleString('ru-RU')} долей выпуска`}
                   >
                     Доля {fmtPct(prop.ownershipPercentage)}
                   </span>
@@ -312,7 +312,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                   {/* Количество — единица учёта, целое. Площадь под ним подписана как эквивалент:
                       токен это доля выпуска, а не квадратный метр, и путать их нельзя. */}
                   <div className="flex flex-col text-left">
-                    <span className="text-[8px] tracking-widest uppercase text-gray-400 font-bold">Куплено токенов</span>
+                    <span className="text-[8px] tracking-widest uppercase text-gray-400 font-bold">Куплено долей</span>
                     <span className="text-sm font-montserrat font-bold text-gray-900 mt-0.5">
                       {(prop.tokensOwned || 0).toLocaleString('ru-RU')}
                     </span>
@@ -356,7 +356,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                        className="w-full flex items-center justify-center gap-1.5 cursor-pointer bg-[#111111] hover:bg-[#A38D6D] text-white py-2.5 rounded-md text-[9px] uppercase tracking-widest transition-all shadow-xs font-semibold"
                      >
                        <Plus size={12} />
-                       <span>Приобрести токены (доли)</span>
+                       <span>Купить доли</span>
                      </button>
                    ) : (
                      <button
@@ -407,7 +407,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                   </p>
                   <p className="text-xs text-gray-500 text-center max-w-sm leading-relaxed">
                     Доли зарезервированы за вами. Оплатите заявку в разделе «Мои заявки» — после подтверждения
-                    оплаты доли будут выпущены на ваш кошелёк в сети.
+                    оплаты они появятся в вашем портфеле.
                   </p>
                 </div>
               ) : (
@@ -421,7 +421,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                         {selectedProperty.name}
                       </h3>
                       <p className="text-xs text-gray-500">
-                        Цена: <span className="font-montserrat font-bold text-gray-800">{formatVal(selectedProperty.tokenPrice, currency)}</span>/токен
+                        Цена: <span className="font-montserrat font-bold text-gray-800">{formatVal(selectedProperty.tokenPrice, currency)}</span> за долю
                       </p>
                     </div>
                   </div>
@@ -437,7 +437,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                               type="button"
                               onClick={() => setTokenQuantity(selectedProperty.tokensOwned || 0)}
                               className="text-[9px] text-[#A38D6D] hover:text-[#7f6f55] font-bold uppercase tracking-wider bg-[#A38D6D]/10 hover:bg-[#A38D6D]/20 px-2 py-0.5 rounded transition-all cursor-pointer"
-                              title="Выбрать все доступные токены для полной продажи"
+                              title="Выбрать все ваши доли для полной продажи"
                             >
                               Продать всё
                             </button>
@@ -505,7 +505,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                       {/* Концы шкалы подписаны реальными границами выпуска, а не круглыми числами. */}
                       <div className="flex justify-between text-[8px] text-gray-400 font-mono mt-2">
                         <span>
-                          {minQuantityFor(selectedProperty, actionMode).toLocaleString('ru-RU')} {plural(minQuantityFor(selectedProperty, actionMode), 'токен', 'токена', 'токенов')}
+                          {minQuantityFor(selectedProperty, actionMode).toLocaleString('ru-RU')} {plural(minQuantityFor(selectedProperty, actionMode), 'доля', 'доли', 'долей')}
                           {actionMode === 'buy' ? ' (минимум)' : ''} (
                           {formatVal(
                             minQuantityFor(selectedProperty, actionMode) * selectedProperty.tokenPrice,
@@ -514,7 +514,7 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                           )
                         </span>
                         <span>
-                          {maxQuantityFor(selectedProperty, actionMode).toLocaleString('ru-RU')} {plural(maxQuantityFor(selectedProperty, actionMode), 'токен', 'токена', 'токенов')} (
+                          {maxQuantityFor(selectedProperty, actionMode).toLocaleString('ru-RU')} {plural(maxQuantityFor(selectedProperty, actionMode), 'доля', 'доли', 'долей')} (
                           {formatVal(
                             maxQuantityFor(selectedProperty, actionMode) * selectedProperty.tokenPrice,
                             currency,
@@ -527,9 +527,9 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                           и она не легла ровно на границу токена. */}
                       {actionMode === 'buy' && amountBreakdown(selectedProperty).change > 0 && (
                         <div className="mt-2 px-2.5 py-2 bg-amber-50 border border-amber-200 rounded-sm text-[10px] leading-relaxed text-amber-900">
-                          Токен неделим, поэтому набранная сумма округлена вниз до целого
+                          Доля неделима, поэтому набранная сумма округлена вниз до целого
                           количества: <span className="font-montserrat font-bold">{tokenQuantity.toLocaleString('ru-RU')}</span>{' '}
-                          {plural(tokenQuantity, 'токен', 'токена', 'токенов')} за{' '}
+                          {plural(tokenQuantity, 'доля', 'доли', 'долей')} за{' '}
                           <span className="font-montserrat font-bold">
                             {formatVal(amountBreakdown(selectedProperty).total, currency)}
                           </span>
@@ -725,9 +725,9 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                     <h4 className="font-serif text-base font-bold text-gray-900">Токенизация</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {[
-                        ['Цена токена', formatVal(dp.tokenPrice, dp.currency)],
+                        ['Цена доли', formatVal(dp.tokenPrice, dp.currency)],
                         ['Доступно', (dp.availableTokens ?? 0).toLocaleString('ru-RU')],
-                        ['Всего токенов', (dp.totalTokens ?? 0).toLocaleString('ru-RU')],
+                        ['Всего долей', (dp.totalTokens ?? 0).toLocaleString('ru-RU')],
                         ['Валюта', dp.currency],
                       ].map(([label, value]) => (
                         <div key={label} className="bg-[#F8F8F7] border border-gray-100 rounded-sm p-3">
@@ -754,9 +754,9 @@ export default function PropertiesList({ properties, onInvest, onApplicationCrea
                       <h4 className="font-serif text-base font-bold text-gray-900">Ваша доля</h4>
                       <div className="grid grid-cols-3 gap-2">
                         {[
-                          ['Куплено токенов', (dp.tokensOwned || 0).toLocaleString('ru-RU')],
+                          ['Куплено долей', (dp.tokensOwned || 0).toLocaleString('ru-RU')],
                           ['Инвестировано', formatVal(dp.totalInvested, dp.currency)],
-                          ['Доля', fmtPct(dp.ownershipPercentage)],
+                          ['Доля в объекте', fmtPct(dp.ownershipPercentage)],
                         ].map(([label, value]) => (
                           <div key={label} className="bg-[#FAF8F3] border border-[#A38D6D]/20 rounded-sm p-3">
                             <span className="text-[8px] tracking-widest uppercase text-gray-400 font-bold block">{label}</span>

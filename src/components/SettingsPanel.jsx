@@ -123,7 +123,7 @@ export default function SettingsPanel({ investorName, currency, onCurrencyChange
           Конфигурация платформы
         </span>
         <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mt-2 leading-tight">
-          Настройки токенизации и параметры безопасности
+          Профиль и безопасность
         </h3>
       </div>
 
@@ -156,15 +156,15 @@ export default function SettingsPanel({ investorName, currency, onCurrencyChange
           {/* Wallet Address section */}
           <div className="space-y-4 pt-4 border-t border-gray-100">
             <h4 className="text-lg font-bold text-[#1A1A1A] pb-1 flex items-center gap-2">
-              <Wallet size={16} className="text-[#A38D6D]" /> Адрес кошелька
+              <Wallet size={16} className="text-[#A38D6D]" /> Свой криптокошелёк (необязательно)
             </h4>
             
             <p className="text-xs text-gray-500 leading-relaxed font-semibold">
-              Укажите адрес вашего публичного смарт-кошелька для привязки долей и автоматического зачисления дивидендов на блокчейне.
+              Для продвинутых пользователей: если у вас есть свой криптокошелёк (MetaMask, Trust Wallet), доли можно хранить на нём. Если не знаете, что это, — оставьте поле пустым: доли всё равно закреплены за вами в реестре платформы.
             </p>
 
             <div className="space-y-1.5">
-              <label className="block text-[8px] tracking-widest uppercase font-bold text-gray-400">Публичный Ethereum/EVM адрес</label>
+              <label className="block text-[8px] tracking-widest uppercase font-bold text-gray-400">Адрес кошелька (сеть BNB Smart Chain)</label>
               <input
                 type="text"
                 value={walletAddress}

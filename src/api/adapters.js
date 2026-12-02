@@ -489,10 +489,10 @@ const ON_CHAIN_STATUS = {
 
 /** What each on-chain state means for the holder, in their words. */
 export const ON_CHAIN_STATUS_LABELS = {
-  none: 'Не выпущено в сети',
-  pending: 'Ожидает подтверждения',
-  confirmed: 'Подтверждено в сети',
-  failed: 'Ошибка выпуска',
+  none: 'Ещё не записано',
+  pending: 'Записывается',
+  confirmed: 'Записано',
+  failed: 'Запись повторяется',
   unknown: 'Неизвестно',
 };
 

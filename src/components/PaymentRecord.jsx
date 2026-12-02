@@ -39,7 +39,7 @@ export default function PaymentRecord({ investmentId }) {
           <>
             {' · '}
             <a href={invoice.transactionUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#A38D6D]">
-              транзакция
+              проверить перевод
             </a>
           </>
         )}
