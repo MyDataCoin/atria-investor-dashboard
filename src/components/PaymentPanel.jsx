@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import { Loader2, Copy, Check, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { createInvoice, fetchInvoice, fetchPaymentMethods, METHOD_LABELS } from '../api/payments';
 
-const POLL_MS = 15_000;
+const POLL_MS = 5_000;
 
 const fmtAmount = (n) =>
   new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
