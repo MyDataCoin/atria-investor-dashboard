@@ -6,6 +6,7 @@ import { INVESTMENT_STATUS_LABELS } from '../api/adapters';
 import { formatVal, plural } from '../utils';
 import ChainRecord from './ChainRecord';
 import PaymentRecord from './PaymentRecord';
+import CertificateButton from './CertificateButton';
 
 // One visual treatment per application state. A reserved application can be
 // paid from here (crypto invoice or bank transfer); an operator then approves or
@@ -209,6 +210,7 @@ export default function ApplicationsPanel({ properties = [], currency = 'KGS' })
                   one never will have. */}
               {app.status === 'active' && <PaymentRecord investmentId={app.id} />}
               {app.status === 'active' && <ChainRecord investmentId={app.id} />}
+              {app.status === 'active' && <CertificateButton investmentId={app.id} />}
 
               {app.status === 'active' && app.withdrawalDeadlineUtc &&
                 new Date(app.withdrawalDeadlineUtc).getTime() > Date.now() && (
